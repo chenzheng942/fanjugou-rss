@@ -34,10 +34,10 @@ def crawl():
                 for a in raw:
                     u=norm(a["u"])
                     if not u: continue
-                    label=re.sub(r"\\s+"," ",a["t"])[:160] or u
+                    label=re.sub(r"\s+"," ",a["t"])[:160] or u
                     links[u]=label
                     path=urlparse(u).path.lower()
-                    if depth<MAX_DEPTH and urlparse(u).netloc.lower()==host and not re.search(r"\\.(jpg|jpeg|png|gif|webp|pdf|zip|rar|mp4|mp3|css|js|ico|woff2?)$",path):
+                    if depth<MAX_DEPTH and urlparse(u).netloc.lower()==host and not re.search(r"\.(jpg|jpeg|png|gif|webp|pdf|zip|rar|mp4|mp3|css|js|ico|woff2?)$",path):
                         queue.append((u,depth+1))
                 pages[url]={"title":title,"links":links}
             except Exception as e:
@@ -58,7 +58,10 @@ def main():
             print(f"Skip failed page: {pu}: {d['error']}")
             d = old.get(pu, d)
             current[pu] = d
-        before=old.get(pu,{}).get("links",{}); after=d.get("links",{})
+        previous_page = old.get(pu, {})
+        if pu in old and not d.get("error") and previous_page.get("title") != d.get("title"):
+            events.append(("页面标题变化", d.get("title", pu), pu, pu))
+        before=previous_page.get("links",{}); after=d.get("links",{})
         for u,label in after.items():
             if u not in before: events.append(("新增链接",label,u,pu))
             elif before[u]!=label: events.append(("链接名称变化",label,u,pu))
