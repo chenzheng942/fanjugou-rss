@@ -54,6 +54,10 @@ def main():
     except Exception: old={}
     now=datetime.now(timezone.utc); events=[]
     for pu,d in current.items():
+        if d.get("error"):
+            print(f"Skip failed page: {pu}: {d['error']}")
+            d = old.get(pu, d)
+            current[pu] = d
         before=old.get(pu,{}).get("links",{}); after=d.get("links",{})
         for u,label in after.items():
             if u not in before: events.append(("新增链接",label,u,pu))
