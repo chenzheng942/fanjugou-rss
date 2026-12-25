@@ -1,8 +1,8 @@
 [
   {
     "name": "番番狗",
+    "fileName": "fanjugou.js",
     "key": "fanjugou",
-    "url": "https://raw.githubusercontent.com/chenzheng942/fanjugou-rss/main/venera/fanjugou.js",
     "version": "1.0.0",
     "description": "番番狗漫画源；支持搜索、分类、详情和分页阅读。含成人内容，请确认已达到法定年龄。"
   }
