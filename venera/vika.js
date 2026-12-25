@@ -199,7 +199,7 @@ class VikACGSource extends ComicSource {
         onThumbnailLoad: (url) => ({
             headers: { "referer": "https://www.vikacg.com/" }
         }),
-        idMatch: "\\d+"
+        idMatch: "\\d+",
         link: {
             domains: ["www.vikacg.com", "vikacg.com"],
             linkToId: (url) => {
