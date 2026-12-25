@@ -33,3 +33,14 @@
 ## 内容提示
 
 该站点可能包含成人内容。请遵守所在地法律、站点规则及作品版权要求，并确保使用者达到当地法定年龄。
+
+
+## 维咔 VikACG 源
+
+- 脚本：`https://raw.githubusercontent.com/chenzheng942/fanjugou-rss/main/venera/vika.js`
+- 索引：`https://raw.githubusercontent.com/chenzheng942/fanjugou-rss/main/venera/index.json`
+- 已实现：最近更新列表、中文/日文语言筛选、R18 分级筛选、关键词搜索、漫画详情、章节列表和章节图片阅读。
+- 接口依据：用户提供的 HAR 中捕获到的 `getComics`、`getComic`、`getComicPage` 三个接口及其响应结构。
+- 已知限制：HAR 没有捕获带实际关键词的搜索请求，因此搜索参数使用列表请求中已出现的 `search` 字段，仍需在 Venera 客户端实测。语言和分级筛选字段也需实测确认。收藏、点赞、评论和登录功能未实现。
+- 隐私：脚本未写入 HAR 中的 Cookie、账号信息或浏览器设备标识；请求使用独立的源端设备标识。
+- 内容提示：维咔站点可能包含成人内容。请确认使用者达到所在地法定年龄，并遵守当地法律、站点规则及作品版权要求。
