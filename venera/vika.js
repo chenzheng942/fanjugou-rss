@@ -7,7 +7,7 @@
 class VikACGSource extends ComicSource {
     name = "维咔 VikACG"
     key = "vikacg"
-    version = "1.0.0"
+    version = "1.0.1"
     minAppVersion = "1.6.0"
     url = "https://raw.githubusercontent.com/chenzheng942/fanjugou-rss/main/venera/vika.js"
 
@@ -15,13 +15,13 @@ class VikACGSource extends ComicSource {
     apiOrigin = "https://www.vikacg.com/api/vikacg/v1"
 
     headers = {
-        "accept": "application/json",
+        "accept": "application/json, text/plain, */*",
         "content-type": "application/json",
         "origin": "https://www.vikacg.com",
         "referer": "https://www.vikacg.com/comic",
         "x-client-name": "VikACG Moonlight",
         "x-client-code": "A50A5C48-16E4-4BD4-9C14-E162025FA496",
-        "x-device-code": "8f4a6d2c9b1e7f305a8c4d6e2f9b1a70"
+        "x-device-code": "bb901c5a8c98d1c4b68d867df877edcc"
     }
 
     async postJson(endpoint, payload) {
@@ -31,7 +31,7 @@ class VikACGSource extends ComicSource {
             JSON.stringify(payload || {})
         )
         if (response.status !== 200) {
-            throw "维咔接口请求失败，HTTP " + response.status
+            throw "维咔接口请求失败，HTTP " + response.status + (response.body ? "：" + String(response.body).slice(0, 300) : "")
         }
         let json
         try {
